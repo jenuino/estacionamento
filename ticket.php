@@ -19,7 +19,8 @@ if ($code !== '') {
 // Para tickets em aberto, calcula uma prévia do valor até agora.
 $preview = null;
 if ($ticket && $ticket['status'] === 'aberto') {
-    $preview = compute_charge($ticket['entry_at'], date('Y-m-d H:i:s'), $ticket);
+    $tariff = get_tariff((int) $ticket['tariff_id']);
+    $preview = compute_charge($ticket['entry_at'], date('Y-m-d H:i:s'), $tariff);
 }
 ?>
 <!DOCTYPE html>

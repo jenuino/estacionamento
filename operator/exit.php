@@ -19,8 +19,9 @@ if ($ticket['status'] !== 'aberto') {
     redirect('operator/receipt.php?code=' . urlencode($ticket['code']));
 }
 
+$tariff = get_tariff((int) $ticket['tariff_id']);
 $now = date('Y-m-d H:i:s');
-$calc = compute_charge($ticket['entry_at'], $now, $ticket);
+$calc = compute_charge($ticket['entry_at'], $now, $tariff);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
